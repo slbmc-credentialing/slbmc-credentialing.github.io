@@ -55,6 +55,9 @@ main { max-width: 860px; margin: 0 auto; padding: 26px 16px 60px; }
 .tile-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.25; }
 .tile-desc { font-size: 14px; color: var(--gray-dark); margin-top: 3px; }
 .tile-arrow { margin-left: auto; color: var(--gold); font-size: 24px; flex-shrink: 0; }
+.tiles-separate { margin-top: 14px; }
+.tile-sub { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-top: 2px; }
+.em-pointer { display: inline; background: none; border: 0; padding: 0; font-family: inherit; font-size: inherit; font-weight: 600; color: var(--teal); text-decoration: underline; cursor: pointer; }
 .emergency-link { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 13px 18px; background: var(--coral-bg); border: 1px solid #e6c8b8; border-left: 4px solid var(--coral); border-radius: var(--radius); font-size: 14px; color: #7a2a10; cursor: pointer; width: 100%; text-align: left; font-family: inherit; }
 .emergency-link:hover { background: #f8ddd1; }
 .emergency-link strong { color: var(--coral); }
@@ -439,7 +442,9 @@ function renderHome() {
       tile('renewal', '2', 'Renew my privileges', 'Re-credentialing for physicians already credentialed at SLBMC') +
       tile('interview', '3', 'Prepare for my interview', 'What to submit before your pre-interview with the Credentialing Committee') +
     '</div>' +
-    '<button class="emergency-link" onclick="go(\'emergency\')"><span>&#9888;</span><span><strong>Emergency / temporary credentialing (Specialists)?</strong> Temporary privileges to perform a specific procedure or service &rarr;</span></button>' +
+    '<div class="tiles tiles-separate">' +
+      '<button class="tile" onclick="go(\'emergency\')"><span class="tile-icon">!</span><span><span class="tile-title" style="display:block;">Emergency credentialing</span><span class="tile-sub">Emergency / temporary credentialing for specialists</span><span class="tile-desc" style="display:block;">Temporary privileges to perform a specific procedure or clinical service. Select to see the requirements.</span></span><span class="tile-arrow">&rsaquo;</span></button>' +
+    '</div>' +
     '<div class="help"><strong>Need help?</strong> Contact the Office of the Medical Director on +1 (268) 484-2700 / 484-2713 or e-mail <a href="mailto:clinical.privileges@msjmc.org">clinical.privileges@msjmc.org</a>.</div>' +
     '</div>';
 }
@@ -511,7 +516,7 @@ function renderChecklist(type, cat, status) {
   html += '<button class="chip-change" onclick="go(\'' + (STAFF ? 'renewal' : '') + '\')">Change</button></div>';
 
   html += '<div class="cl-card"><div class="cl-head"><div class="cl-title">' + esc(cl.title) + '</div><div class="cl-sub">' + esc(cl.subtitle) + '</div>' +
-    '<div class="cl-key">All documents listed are <strong>required</strong>, unless marked <span class="pill opt">Optional</span>, <span class="pill cond">If applicable</span> or <span class="pill sep">Submitted separately</span>. You will attach them in the online form.</div></div><div class="cl-body">';
+    '<div class="cl-key">All documents listed are <strong>required</strong>, unless marked <span class="pill cond">If applicable</span> or <span class="pill sep">Submitted separately</span>. You will attach them in the online form.</div></div><div class="cl-body">';
 
   let n = 0;
   cl.groups.forEach(function(g) {
@@ -519,7 +524,7 @@ function renderChecklist(type, cat, status) {
     g.items.forEach(function(d) {
       n++;
       html += '<div class="item"><span class="item-dot"></span><span class="item-text"><span class="item-label" style="display:block;">' + esc(d.label) + '</span>' + (d.note ? '<span class="item-note" style="display:block;">' + esc(d.note) + '</span>' : '') + '</span>' +
-        (d.flag === 'req' ? '' : '<span class="pill ' + d.flag + '">' + ({ opt: 'Optional', cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>') + '</div>';
+        (d.flag === 'req' || d.flag === 'opt' ? '' : '<span class="pill ' + d.flag + '">' + ({ opt: 'Optional', cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>') + '</div>';
     });
   });
 
@@ -531,6 +536,7 @@ function renderChecklist(type, cat, status) {
   }
   if (cl.signature) html += '<div class="note-box warn"><strong>Please note:</strong> ' + esc(cl.signature) + '.</div>';
 
+  if (key === 'consultant-new-external') html += '<div class="note-box info"><strong>Only need temporary privileges for a specific procedure or service?</strong> Use <button type="button" class="em-pointer" onclick="go(\'emergency\')">Emergency credentialing</button> instead.</div>';
   html += nextStepBox(type, cat, status);
   html += '<div class="print-only sig-line"><div><div class="lbl">Applicant&rsquo;s Full Name</div><div class="box"></div></div><div><div class="lbl">Date</div><div class="box"></div></div></div>' +
     '<div class="print-only print-foot">SLBMC Credentialing Portal &middot; clinical.privileges@msjmc.org &middot; +1 (268) 484-2700 / 484-2713</div>';
