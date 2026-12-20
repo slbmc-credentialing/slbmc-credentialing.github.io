@@ -103,6 +103,7 @@ main { max-width: 860px; margin: 0 auto; padding: 26px 16px 60px; }
 .pill.req { background: var(--coral-bg); color: var(--coral); }
 .pill.cond { background: var(--amber-bg); color: var(--amber); }
 .pill.sep { background: #e7eef8; color: var(--navy); }
+.pill.opt { background: var(--gray-light); color: var(--gray-dark); }
 .cme-card { margin: 16px 0 4px; padding: 14px 16px; background: linear-gradient(135deg, #fff8ec 0%, #fffaf4 100%); border: 1.5px solid #f0d490; border-radius: 10px; font-size: 13.5px; color: #5a4810; line-height: 1.55; }
 .cme-card strong { color: #4a3610; }
 .cme-card .cme-big { font-size: 17px; font-weight: 700; color: var(--amber); }
@@ -219,7 +220,7 @@ const DOCS = {
   immunisation:  { label: 'Immunisation Record', note: 'Up to date, per Employee Health policy', flag: 'req' },
   police:        { label: 'Recent Police Record / Certificate of Character', note: 'Not older than three (3) months at submission', flag: 'req' },
   references:    { label: 'Three (3) Professional Reference Letters', note: 'Not older than three (3) months; from supervisors or colleagues familiar with your clinical work', flag: 'req' },
-  fitness:       { label: 'Medical Fitness Certificate', note: 'Signed and stamped by your examining physician — a template is provided in the online form', flag: 'req' },
+  fitness:       { label: 'Medical Fitness Certificate', note: 'Signed and stamped by your examining physician — a template is provided in the online form', flag: 'opt' },
 
   /* Insurance & work status (externals) */
   indemnity:     { label: 'Professional Indemnity / Malpractice Insurance Certificate', note: 'Must cover your practice at SLBMC for the full period of credentialing', flag: 'req' },
@@ -377,7 +378,7 @@ const TYPES = {
 };
 const CATEGORIES = {
   'ho-gp':      { label: 'House Officer / General Practitioner', desc: 'Including medical officers in general practice', colour: 'var(--cat-ho-gp)', form: 'ho-gp' },
-  'registrar':  { label: 'Registrar', desc: 'Physicians in, or having completed, specialist training below consultant grade', colour: 'var(--cat-registrar)', form: 'registrar' },
+  'registrar':  { label: 'Registrar', desc: 'Physicians in, or having completed, postgraduate and/or specialist training below consultant grade', colour: 'var(--cat-registrar)', form: 'registrar' },
   'consultant': { label: 'Consultant / Specialist', desc: 'Specialists holding, or applying for, specialist privileges', colour: 'var(--cat-consultant)', form: 'consultant' }
 };
 function externalDesc(cat) {
@@ -510,7 +511,7 @@ function renderChecklist(type, cat, status) {
   html += '<button class="chip-change" onclick="go(\'' + (STAFF ? 'renewal' : '') + '\')">Change</button></div>';
 
   html += '<div class="cl-card"><div class="cl-head"><div class="cl-title">' + esc(cl.title) + '</div><div class="cl-sub">' + esc(cl.subtitle) + '</div>' +
-    '<div class="cl-key">All documents listed are <strong>required</strong>, unless marked <span class="pill cond">If applicable</span> or <span class="pill sep">Submitted separately</span>. You will attach them in the online form.</div></div><div class="cl-body">';
+    '<div class="cl-key">All documents listed are <strong>required</strong>, unless marked <span class="pill opt">Optional</span>, <span class="pill cond">If applicable</span> or <span class="pill sep">Submitted separately</span>. You will attach them in the online form.</div></div><div class="cl-body">';
 
   let n = 0;
   cl.groups.forEach(function(g) {
@@ -518,7 +519,7 @@ function renderChecklist(type, cat, status) {
     g.items.forEach(function(d) {
       n++;
       html += '<div class="item"><span class="item-dot"></span><span class="item-text"><span class="item-label" style="display:block;">' + esc(d.label) + '</span>' + (d.note ? '<span class="item-note" style="display:block;">' + esc(d.note) + '</span>' : '') + '</span>' +
-        (d.flag === 'req' ? '' : '<span class="pill ' + d.flag + '">' + ({ cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>') + '</div>';
+        (d.flag === 'req' ? '' : '<span class="pill ' + d.flag + '">' + ({ opt: 'Optional', cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>') + '</div>';
     });
   });
 
