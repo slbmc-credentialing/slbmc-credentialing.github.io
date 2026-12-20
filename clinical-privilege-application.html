@@ -712,7 +712,7 @@ main { max-width: 940px; margin: 0 auto; padding: 24px 18px 60px; }
 <div class="yn-row" onclick="toggleYN(this,event)"><div class="yn-q"><span class="num">3.</span> Have you been hospitalised or received institutional care within the last five (5) years for any condition described in the previous questions?</div><div class="yn-opts"><label><input type="radio" name="h3"> Yes</label><label><input type="radio" name="h3"> No</label></div><div class="yn-explain"><label class="label">Please explain &mdash; include dates, the body or institution involved, and the outcome or current status</label><textarea placeholder="Your explanation will be printed on the Additional Information Sheet at the end of this form."></textarea><div class="hint">Attach any supporting documents with your application.</div></div>
         <div class="yn-ref"></div></div>
 </div><div data-stages="new"><hr class="sec-divider"><h3 class="sub-h" >Medical Fitness</h3><div class="row-3" ><div class="field " ><label class="label">Date of Most Recent Physical Examination <span class="req">*</span></label><input class="input" type="date" ></div><div class="field " ><label class="label">Examining Physician&rsquo;s Full Name <span class="req">*</span></label><input class="input" type="text" placeholder="e.g. Dr A. Example" ></div><div class="field " ><label class="label">Examining Physician&rsquo;s Contact Number <span class="req">*</span></label><input class="input" type="tel" placeholder="+1 (000) 000-0000" ></div></div><div class="field">
-      <label class="label">Medical Fitness Certificate <span class="opt">(optional)</span></label>
+      <label class="label">Medical Fitness Certificate</label>
       <div class="fit-box">
         <p>Ask the physician who examined you to complete, sign and stamp a Medical Fitness Certificate, then upload it here. A ready-made template is provided: open it to email it straight to your physician, copy the wording, or print it.</p>
         <div class="fit-actions">
@@ -981,7 +981,7 @@ function buildDocList() {
     if (d.file) right = '<span class="doc-attach"><input type="file" id="doc_' + key + '" multiple accept="image/*,.pdf,.doc,.docx" hidden onchange="refreshDocs()"><label for="doc_' + key + '" class="doc-btn">Attach</label></span>';
     else if (d.where) right = '<span class="doc-attach"><a href="#' + d.where + '" class="doc-where">Attach in Section <span data-secref="' + d.where + '"></span></a></span>';
     item.innerHTML = '<span class="cbox"></span><span class="doc-label">' + esc(d.label) +
-      ' <span class="pill ' + d.flag + '">' + ({ req: 'Required', opt: 'Optional', cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>' +
+      (d.flag === 'opt' ? '' : ' <span class="pill ' + d.flag + '">' + ({ req: 'Required', cond: 'If applicable', sep: 'Submitted separately' })[d.flag] + '</span>') +
       (d.note ? '<span class="doc-note-line">' + esc(d.note) + '</span>' : '') +
       '<span class="doc-fname">' + (d.auto ? esc(d.note) : '') + '</span></span>' + right;
     list.appendChild(item);
@@ -1846,7 +1846,7 @@ function sectionOnePdf(sec) {
     const status = d.flag === 'sep' ? 'to be submitted by the requesting physician or the Medical Director' : (done ? (f || 'Attached') : 'Not attached');
     rows.push({ columns: [checkbox(done), { width: '*', text: [
       { text: d.label, fontSize: 8.5 },
-      { text: ({ req: '  (required)', opt: '  (optional)', cond: '  (if applicable)', sep: '  (submitted separately)' })[d.flag], fontSize: 7, color: PDF_C.dark },
+      { text: ({ req: '  (required)', opt: '', cond: '  (if applicable)', sep: '  (submitted separately)' })[d.flag], fontSize: 7, color: PDF_C.dark },
       { text: '  \u2014  ' + status, fontSize: 7.5, color: done ? PDF_C.green : PDF_C.dark, italics: !done }] }], columnGap: 4, margin: [0, 0, 0, 3] });
   });
   const other = fileNames('docOther');
