@@ -486,7 +486,7 @@ main { max-width: 940px; margin: 0 auto; padding: 24px 18px 60px; }
       <div class="doc-item" data-doc="docBLS"><span class="cbox"></span><span class="doc-label">Current Basic Life Support (BLS) and Advanced Cardiac Life Support (ACLS) Certification<span class="doc-fname"></span></span><span class="doc-attach"><input type="file" id="docBLS" multiple accept="image/*,.pdf" hidden onchange="refreshDocs()"><label for="docBLS" class="doc-btn">Attach</label></span></div>
       <div class="doc-item" data-doc="cme"><span class="cbox"></span><span class="doc-label">Continuing Medical Education (CME) Records <span class="cme-tag" id="cmeTargetTag">30 credits / year</span><span class="doc-fname"></span></span><span class="doc-attach"><a href="#secCME" class="doc-where">Attach in Section VIII</a></span></div>
       <div class="doc-item int-hide" data-doc="docInd"><span class="cbox"></span><span class="doc-label">Professional Indemnity / Malpractice Insurance Certificate <span class="opt" style="font-weight:400;">(applicable to practice in Antigua)</span><span class="doc-fname"></span></span><span class="doc-attach"><input type="file" id="docInd" multiple accept="image/*,.pdf" hidden onchange="refreshDocs()"><label for="docInd" class="doc-btn">Attach</label></span></div>
-      <div class="doc-item" data-doc="fit"><span class="cbox"></span><span class="doc-label">Medical Fitness Certificate &mdash; signed and stamped by your examining physician <span class="opt" style="font-weight:400;">(template provided in Section VI)</span><span class="doc-fname"></span></span><span class="doc-attach"><a href="#secVI" class="doc-where">Attach in Section VI</a></span></div>
+      <div class="doc-item" data-doc="fit"><span class="cbox"></span><span class="doc-label">Medical Fitness Certificate &mdash; signed and stamped by your examining physician <span class="opt" style="font-weight:400;">(optional &mdash; template provided in Section VI)</span><span class="doc-fname"></span></span><span class="doc-attach"><a href="#secVI" class="doc-where">Attach in Section VI</a></span></div>
     </div>
     <div class="other-docs">
       <div><strong>Other supporting documents</strong> <span class="opt">(optional &mdash; e.g. documents supporting a &ldquo;Yes&rdquo; answer)</span><span class="doc-fname" id="docOtherList"></span></div>
@@ -903,7 +903,7 @@ main { max-width: 940px; margin: 0 auto; padding: 24px 18px 60px; }
     </div>
 
     <div class="field">
-      <label class="label">Medical Fitness Certificate <span class="req">*</span></label>
+      <label class="label">Medical Fitness Certificate <span class="opt">(optional)</span></label>
       <div class="fit-box">
         <p>Ask the physician who examined you to complete, sign and stamp a Medical Fitness Certificate, then upload it here. A ready-made template is provided: open it to email it straight to your physician, copy the wording, or print it.</p>
         <div class="fit-actions">
@@ -979,7 +979,7 @@ main { max-width: 940px; margin: 0 auto; padding: 24px 18px 60px; }
     </div>
 
     <div class="warn-block">
-      Rubber-stamp signatures are not accepted. The signature must be that of the applying practitioner. Applications with incomplete or missing signatures will not be processed.
+      The signature must be that of the applying practitioner. Applications with incomplete or missing signatures will not be processed.
     </div>
 
   </div></div></td></tr></tbody></table>
@@ -1705,7 +1705,6 @@ function missingDocuments() {
   if (!fileNames('docLic').length) miss.push('Antigua & Barbuda Medical Licence');
   if (!fileNames('docBLS').length) miss.push('BLS / ACLS Certification');
   if (document.getElementById('pwStatus').value === 'external' && !fileNames('docInd').length) miss.push('Professional Indemnity / Malpractice Insurance Certificate');
-  if (!fileNames('fitUpload').length) miss.push('Medical Fitness Certificate');
   const waived = document.getElementById('cmeWaiver').classList.contains('on');
   if (waived && !fileNames('waiverUpload').length) miss.push('Training programme enrolment letter (CME waiver)');
   if (!waived && !fileNames('cmeUpload').length) miss.push('CME certificates');
